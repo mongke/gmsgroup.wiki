@@ -54,3 +54,56 @@ Flow Example:
 - **Step 4**: Final validation in "Checking Stage 3".
 - **Step 5**: Document is created, status is set, and action buttons appear for further steps.
 
+
+
+```mermaid
+flowchart TD
+    A[Create] --> B[Data Fields]
+    B --> C[Date]
+    B --> D[Distance]
+    B --> E[Check Number]
+    B --> F[Amount]
+    B --> G[Type]
+    B --> H[Status]
+    
+    A --> I[Reconciliation Document]
+    I --> J[Date]
+    I --> K[Amount]
+    I --> L[Status]
+    
+    A --> M[Process Stages]
+    M --> N[Checking Stage 1]
+    N --> O[Validate: Date, Amount, Type]
+    
+    M --> P[Checking Stage 2]
+    P --> Q[Cross-check: Check Number, Amount]
+    
+    M --> R[Checking Stage 3]
+    R --> S[Final Validation: All Data Fields]
+    
+    A --> T[Action Buttons]
+    T --> U[Create Document]
+    T --> V[Cancel]
+    T --> W[Edit]
+    
+    A --> X[End]
+    
+    subgraph ReconciliationDocumentDetails [Reconciliation Document Details]
+        J
+        K
+        L
+    end
+    
+    subgraph ProcessStages [Process Stages]
+        N
+        P
+        R
+    end
+    
+    subgraph ActionButtons [Action Buttons]
+        U
+        V
+        W
+    end
+
+
